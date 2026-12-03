@@ -19,14 +19,14 @@
 	<#if mediatypes?? && mediatypes?size gt 1>
 	<nav class="lutece-insert-tabs" aria-label="#i18n{library.insertservice.selectMediaType}">
 		<#list mediatypes as type>
-		<a href="jsp/admin/plugins/library/SelectMedia.jsp?plugin_name=${plugin_name?url("UTF-8")}&amp;media_type=${type.mediaId?c}&amp;input=${.data_model.input?url("UTF-8")}"<#if type.mediaId = mediatype.mediaId> aria-current="page"</#if>><i class="ti ti-${mediaTypeIcons[ type.mediaId?c ]!'file'}" aria-hidden="true"></i>${type.name?cap_first}</a>
+		<a href="jsp/admin/plugins/library/SelectMedia.jsp?plugin_name=${plugin_name?url("UTF-8")}&amp;media_type=${type.mediaId?c}&amp;input=${((.data_model.input)!)?url("UTF-8")}"<#if type.mediaId = mediatype.mediaId> aria-current="page"</#if>><i class="ti ti-${mediaTypeIcons[ type.mediaId?c ]!'file'}" aria-hidden="true"></i>${type.name?cap_first}</a>
 		</#list>
 	</nav>
 	</#if>
 	<div class="lutece-insert-browser lutece-insert-browser-tray">
 		<@tform method='post' name='filter' action='jsp/admin/plugins/library/SelectMedia.jsp' class='lutece-insert-aside'>
 			<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-			<@input type='hidden' name='input' value='${.data_model.input}' />
+			<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 			<@input type='hidden' name='media_type' value='${mediatype.mediaId?c}' />
 			<@input type='hidden' name='space_id' value='${selected_space?c}' />
 			<@spacesTreeSelect id='library_browse_spaces_tree' nodes=spaces_tree selectedId=selected_space?c label='#i18n{library.insertservice.browseSpace}' />
@@ -36,7 +36,7 @@
 			<@tform method='post' name='fenvoi' id='fenvoi' action='jsp/admin/plugins/library/SelectMedia.jsp' class='lutece-insert-main'>
 				<@input type='hidden' name='action' value='selectDocument' />
 				<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-				<@input type='hidden' name='input' value='${.data_model.input}' />
+				<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 				<@input type='hidden' name='media' value='${mediatype.mediaId?c}' />
 				<@input type='hidden' name='space_id' value='${selected_space?c}' />
 				<@input type='hidden' name='browser_id_space' value='${selected_space?c}' />
@@ -79,7 +79,7 @@
 			<#-- The pagination posts a form of its own, with the space and the media type -->
 			<@tform method='post' name='pagination' action='jsp/admin/plugins/library/SelectMedia.jsp' class='lutece-insert-pagination'>
 				<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-				<@input type='hidden' name='input' value='${.data_model.input}' />
+				<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 				<@input type='hidden' name='media_type' value='${mediatype.mediaId?c}' />
 				<@input type='hidden' name='space_id' value='${selected_space?c}' />
 				<@input type='hidden' name='browser_id_space' value='${selected_space?c}' />

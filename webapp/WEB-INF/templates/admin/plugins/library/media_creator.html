@@ -24,7 +24,7 @@
 		<#-- a multipart body: the action comes as one of its fields -->
 		<@input type='hidden' name='action' value='createDocument' />
 		<@input type='hidden' name='media' value='${media?c}' />
-		<@input type='hidden' name='input' value='${.data_model.input}' />
+		<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 		<@input type='hidden' name='space_id' value='${space_id?c}' />
 		<@input type='hidden' name='document_type_code' value='${document_type}' />
 		<@input type='hidden' name='document_summary' id='document_summary' value='${document_type}'/>
@@ -90,7 +90,7 @@
 		</div>
 		<div class="lutece-insert-footer">
 			<div class="lutece-insert-actions">
-				<@aButton href='jsp/admin/plugins/library/SelectSpaceForUpload.jsp?plugin_name=${plugin_name?url("UTF-8")}&media_type=${media?c}&input=${.data_model.input?url("UTF-8")}' params={"data-lutece-action": "back"} title='#i18n{portal.admin.message.buttonCancel}' buttonIcon='arrow-left' color='light' />
+				<@aButton href='jsp/admin/plugins/library/SelectSpaceForUpload.jsp?plugin_name=${plugin_name?url("UTF-8")}&media_type=${media?c}&input=${((.data_model.input)!)?url("UTF-8")}' params={"data-lutece-action": "back"} title='#i18n{portal.admin.message.buttonCancel}' buttonIcon='arrow-left' color='light' />
 				<@button type='submit' title='#i18n{document.create_document.buttonCreate}' buttonIcon='plus' color='primary' />
 			</div>
 		</div>
