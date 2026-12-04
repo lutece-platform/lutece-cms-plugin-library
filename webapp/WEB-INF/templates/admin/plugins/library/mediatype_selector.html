@@ -14,7 +14,7 @@
 		<li>
 			<@tform method='post' name='fenvoi' action='jsp/admin/plugins/library/SelectMedia.jsp' class='h-100'>
 				<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-				<@input type='hidden' name='input' value='${.data_model.input}' />
+				<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 				<@input type='hidden' name='media_type' value='${mediatype.mediaId?c}' />
 				<button type="submit" class="lutece-insert-tile">
 					<span class="lutece-insert-illu lutece-insert-tint-${mediaTypeTints[ mediatype.mediaId?c ]!'5'}" aria-hidden="true"><i class="ti ti-${mediaTypeIcons[ mediatype.mediaId?c ]!'file'}"></i></span>

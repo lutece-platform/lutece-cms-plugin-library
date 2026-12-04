@@ -13,7 +13,7 @@
 	<@tform method='post' action='jsp/admin/plugins/library/SelectSpaceForUpload.jsp' class='lutece-insert-main'>
 		<@input type='hidden' name='view' value='createMedia' />
 		<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-		<@input type='hidden' name='input' value='${.data_model.input}' />
+		<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 		<@input type='hidden' name='media_type' value='${mediatype}' />
 		<div class="lutece-insert-frame">
 			<@spacesTreeSelect id='library_spaces_tree' nodes=spaces_tree selectedId=selected_space_id label='#i18n{library.insertservice.selectSpace}' />

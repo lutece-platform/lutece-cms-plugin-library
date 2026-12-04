@@ -11,7 +11,7 @@
 	</div>
 	<@tform method='post' name='fenvoi' action='jsp/admin/plugins/library/SelectSpaceForUpload.jsp'>
 		<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-		<@input type='hidden' name='input' value='${.data_model.input}' />
+		<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 		<ul class="lutece-insert-tiles">
 		<#list mediatypes as mediatype>
 			<li>

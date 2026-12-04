@@ -13,7 +13,7 @@
 		<@tform method='post' name='fenvoi' action='${jsp_insert}'>
 			<@input type='hidden' name='action' value='insertMedia' />
 			<@input type='hidden' name='plugin_name' value='${plugin_name}' />
-			<@input type='hidden' name='input' value='${.data_model.input}' />
+			<@input type='hidden' name='input' value='${(.data_model.input)!}' />
 			<@input type='hidden' name='media' value='${mediatype.mediaId?c}' />
 			<@input type='hidden' name='id_document' value='' />
 			<div class="lutece-insert-form">
@@ -69,7 +69,7 @@
 			</div>
 			<div class="lutece-insert-footer">
 				<div class="lutece-insert-actions">
-					<@aButton href='jsp/admin/plugins/library/SelectMedia.jsp?plugin_name=${plugin_name?url("UTF-8")}&media_type=${mediatype.mediaId?c}&input=${.data_model.input?url("UTF-8")}' params={"data-lutece-action": "back"} title='#i18n{library.insertservice.cancel.button}' buttonIcon='arrow-left' color='light' />
+					<@aButton href='jsp/admin/plugins/library/SelectMedia.jsp?plugin_name=${plugin_name?url("UTF-8")}&media_type=${mediatype.mediaId?c}&input=${((.data_model.input)!)?url("UTF-8")}' params={"data-lutece-action": "back"} title='#i18n{library.insertservice.cancel.button}' buttonIcon='arrow-left' color='light' />
 					<@button type='submit' title='#i18n{library.insertservice.insertlink.button}' buttonIcon='check' color='primary' />
 				</div>
 			</div>

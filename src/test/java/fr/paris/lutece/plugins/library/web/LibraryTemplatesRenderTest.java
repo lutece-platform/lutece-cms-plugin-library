@@ -340,6 +340,58 @@ public class LibraryTemplatesRenderTest extends LuteceTestCase
     }
 
     /**
+     * The insert service pages render when the request carried no editor field: the services then put a null input in the
+     * model
+     */
+    @Test
+    public void testInsertPagesWithoutInput( )
+    {
+        LibraryMedia media = mediaType( MediaAttribute.ATTRIBUTE_TYPE_TEXT_USER );
+        List<LibraryMedia> listMedia = new ArrayList<>( );
+        listMedia.add( media );
+        List<Object> listDocuments = new ArrayList<>( );
+        listDocuments.add( new LibraryInsertServiceJspBean( ).new Pair<String, Document>( "3", document( ) ) );
+
+        Map<String, Object> model = insertModel( );
+        model.put( "input", null );
+        model.put( "mediatypes", listMedia );
+        model.put( "mediatype", media );
+        model.put( "media_attributes", media.getMediaAttributeList( ) );
+        model.put( "all_documents", listDocuments );
+        model.put( "document", document( ) );
+        model.put( "document_list", new ArrayList<>( ) );
+        model.put( "attributes_associations", new HashMap<String, String>( ) );
+        model.put( "jsp_insert", "jsp/admin/plugins/library/SelectMedia.jsp" );
+        model.put( "spaces_tree", spacesTree( ) );
+        model.put( "document_types", List.of( "image" ) );
+        model.put( "selected_space", ID_SPACE );
+        model.put( "selected_space_id", String.valueOf( ID_SPACE ) );
+        model.put( "paginator", new Paginator<>( new ArrayList<Integer>( ), 10, "jsp/admin/plugins/library/SelectMedia.jsp",
+                Paginator.PARAMETER_PAGE_INDEX, "1" ) );
+        model.put( "nb_items_per_page", "10" );
+        model.put( "document_type", "image" );
+        model.put( "fields", HtmlMarkup.of( FRAGMENT ) );
+        model.put( "metadata", new DublinCoreMetadata( ) );
+        model.put( "media", ID_MEDIA );
+        model.put( "space_id", 1234 );
+        model.put( "is_image", true );
+
+        for ( String strTemplate : new String [ ] {
+                "mediatype_selector.html", "upload_mediatype_selector.html", "media_selector.html", "media_selector_multiple.html",
+                "mediaedition_selector.html", "mediaedition_selector_multiple.html", "media_creator.html", "upload_space_selector.html"
+        } )
+        {
+            if ( "upload_space_selector.html".equals( strTemplate ) )
+            {
+                model.put( "mediatype", "2" );
+            }
+
+            String strHtml = render( "admin/plugins/library/" + strTemplate, model );
+            assertTrue( strTemplate, strHtml.contains( "name=\"input\" value=\"\"" ) );
+        }
+    }
+
+    /**
      * A media attribute added after the mapping has no association: the modify mapping screen must render
      */
     @Test
