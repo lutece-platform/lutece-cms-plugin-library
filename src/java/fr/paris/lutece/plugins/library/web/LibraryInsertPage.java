@@ -42,6 +42,7 @@ import org.apache.commons.text.StringEscapeUtils;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 
 
 /**
@@ -89,7 +90,9 @@ public final class LibraryInsertPage
     public static String getHtml( String strInput, String strInsert, Locale locale )
     {
         Map<String, Object> model = new HashMap<>(  );
-        model.put( MARK_INPUT, strInput );
+        // the core template cannot read a null input (no editor field in the request that opened the service): an empty
+        // one is the TinyMCE case of the template
+        model.put( MARK_INPUT, Objects.toString( strInput, "" ) );
         model.put( MARK_INSERT, strInsert.replaceAll( REGEX_LINE_BREAKS, "" ) );
 
         return AppTemplateService.getTemplate( TEMPLATE_INSERT_INTO_ELEMENT, locale, model ).getHtml(  );
