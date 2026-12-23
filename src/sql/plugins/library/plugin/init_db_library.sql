@@ -8,7 +8,7 @@ INSERT INTO library_media (id_media,name,description,template,is_multiple_media)
 <img src="${media.src!}" alt="${media.alt!}" height="${media.height!}" width="${media.width!}"/>',0);
 INSERT INTO library_media (id_media,name,description,template,is_multiple_media) VALUES  (3,'PDF','Insertion de lien vers un document PDF','<#ftl output_format="HTML">
 <a href="${media.src!}">${media.title!}</a>',0);
-INSERT INTO library_media (id_media,name,description,template,is_multiple_media) VALUES  (7,'carousel','Insertion d\'un carousel d\'images','<#ftl output_format="HTML">
+INSERT INTO library_media (id_media,name,description,template,is_multiple_media) VALUES  (7,'carousel','Insertion d''un carousel d''images','<#ftl output_format="HTML">
 <#assign carouselId = "libraryCarousel-" + .now?long?c>
 <div id="${carouselId}" class="carousel slide" aria-roledescription="carousel">
 <#if media_list?size gt 1>
@@ -96,11 +96,11 @@ INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
  (24,7,'src','Source',2,'');
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
- (25,7,'alt','Titre de l\'image',3,'');
+ (25,7,'alt','Titre de l''image',3,'');
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
- (26,7,'width','Largeur de l\'image',0,'750');
+ (26,7,'width','Largeur de l''image',0,'750');
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
- (27,7,'height','Hauteur de l\'image',0,'');
+ (27,7,'height','Hauteur de l''image',0,'');
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
  (28,8,'src','Source',2,'');
 INSERT INTO library_media_attribute (id_attribute,id_media,code,description,type,default_value) VALUES
