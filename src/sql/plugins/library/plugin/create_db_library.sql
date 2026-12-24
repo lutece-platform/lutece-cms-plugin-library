@@ -6,7 +6,7 @@
 --
 DROP TABLE IF EXISTS library_mapping;
 CREATE TABLE library_mapping (
-  id_mapping int DEFAULT '0' NOT NULL,
+  id_mapping int AUTO_INCREMENT NOT NULL,
   id_media int DEFAULT '0' NOT NULL,
   code_document_type varchar(30) DEFAULT '' NOT NULL,
   PRIMARY KEY  (id_mapping)
@@ -31,7 +31,7 @@ CREATE TABLE library_mapping_attribute (
 --
 DROP TABLE IF EXISTS library_media;
 CREATE TABLE library_media (
-  id_media int DEFAULT '0' NOT NULL,
+  id_media int AUTO_INCREMENT NOT NULL,
   name varchar(45) DEFAULT '' NOT NULL,
   description varchar(100) DEFAULT '' NOT NULL,
   template long varchar,
@@ -45,7 +45,7 @@ CREATE TABLE library_media (
 --
 DROP TABLE IF EXISTS library_media_attribute;
 CREATE TABLE library_media_attribute (
-  id_attribute int DEFAULT '0' NOT NULL,
+  id_attribute int AUTO_INCREMENT NOT NULL,
   id_media int DEFAULT '0' NOT NULL,
   code varchar(45) DEFAULT '' NOT NULL,
   description varchar(100) DEFAULT '' NOT NULL,
