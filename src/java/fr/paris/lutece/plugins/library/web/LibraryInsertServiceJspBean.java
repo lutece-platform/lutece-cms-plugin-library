@@ -181,6 +181,7 @@ public class LibraryInsertServiceJspBean extends MVCAdminJspBean implements Inse
     public String getInsertServiceSelectorUI( HttpServletRequest request )
     {
         initService( request );
+        resetInput( request );
         _listSelectedMedia = null;
 
         return getMediaTypeSelectorPage( null );
@@ -238,6 +239,8 @@ public class LibraryInsertServiceJspBean extends MVCAdminJspBean implements Inse
 
         if ( mediaType == null )
         {
+            resetInput( request );
+
             return getMediaTypeSelectorPage( model );
         }
 
@@ -728,6 +731,16 @@ public class LibraryInsertServiceJspBean extends MVCAdminJspBean implements Inse
         {
             _input = strInput;
         }
+    }
+
+    /**
+     * Forgets the editor field of a previous insertion: on the first screen the field is the one of the request, none for an editor (TinyMCE)
+     * that reads the inserted code itself
+     * @param request the request
+     */
+    private void resetInput( HttpServletRequest request )
+    {
+        _input = request.getParameter( PARAMETER_INPUT );
     }
 
     /**
