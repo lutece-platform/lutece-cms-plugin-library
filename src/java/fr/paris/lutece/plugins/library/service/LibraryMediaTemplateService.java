@@ -41,7 +41,8 @@ import fr.paris.lutece.portal.service.datastore.DatastoreService;
 import fr.paris.lutece.portal.service.i18n.I18nService;
 import fr.paris.lutece.portal.service.plugin.Plugin;
 import fr.paris.lutece.portal.service.template.AppTemplateService;
-import fr.paris.lutece.portal.service.util.AppLogService;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import fr.paris.lutece.portal.service.util.AppPathService;
 import fr.paris.lutece.util.html.exception.LuteceFreemarkerException;
 
@@ -77,6 +78,7 @@ import java.util.regex.Pattern;
 @ApplicationScoped
 public class LibraryMediaTemplateService
 {
+    private static final Logger LOGGER = LogManager.getLogger( );
     /** Datastore key telling that some media types still have a legacy XSL stylesheet */
     public static final String DATASTORE_KEY_LEGACY_PENDING = "library.legacyStylesheets.pending";
 
@@ -121,7 +123,7 @@ public class LibraryMediaTemplateService
 
             if ( strTemplate == null )
             {
-                AppLogService.error( "The template of the media type {} does not escape its values as HTML", mediaType.getMediaId(  ) );
+                LOGGER.error( "The template of the media type {} does not escape its values as HTML", mediaType.getMediaId(  ) );
             }
             else
             {
@@ -131,7 +133,7 @@ public class LibraryMediaTemplateService
                 }
                 catch ( LuteceFreemarkerException e )
                 {
-                    AppLogService.error( "Error rendering the template of the media type {}", mediaType.getMediaId(  ), e );
+                    LOGGER.error( "Error rendering the template of the media type {}", mediaType.getMediaId(  ), e );
                 }
             }
         }
@@ -201,7 +203,7 @@ public class LibraryMediaTemplateService
         }
         catch ( ResourceNotFoundException | IOException e )
         {
-            AppLogService.error( "Unable to read the default media template {}", TEMPLATE_DEFAULT, e );
+            LOGGER.error( "Unable to read the default media template {}", TEMPLATE_DEFAULT, e );
 
             return StringUtils.EMPTY;
         }
